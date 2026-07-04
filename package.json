@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "panda codegen && panda cssgen && vite --host 0.0.0.0",
     "build": "panda codegen && panda cssgen --minify && tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "pnpm run build && wrangler dev",
+    "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -16,11 +17,13 @@
     "vite": "^7.2.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.43.0",
     "@pandacss/dev": "^1.4.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.4",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "wrangler": "^4.107.0"
   },
   "packageManager": "pnpm@10.19.0"
 }
